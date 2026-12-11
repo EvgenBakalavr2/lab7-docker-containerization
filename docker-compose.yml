@@ -1,0 +1,16 @@
+services:
+  web-app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: security-web-app:1.0
+    container_name: security-web-service
+    ports:
+      - "8080:8080"
+    networks:
+      - app-isolated-net
+    restart: unless-stopped
+
+networks:
+  app-isolated-net:
+    driver: bridge
